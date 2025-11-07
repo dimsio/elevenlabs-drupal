@@ -1,0 +1,53 @@
+<?php
+
+
+/**
+* @file
+* Hooks for ElevenLabs TTS integration.
+*/
+
+
+use Drupal\Core\Url;
+use Drupal\node\NodeInterface;
+
+
+/**
+* Implements hook_help().
+*/
+function tts_elevenlabs_help($route_name, $route_match) {
+    switch ($route_name) {
+        case 'help.page.tts_elevenlabs':
+            return t('Generates ElevenLabs audio files for node content and injects an audio player in node view.');
+    }
+}
+
+
+/**
+* Implements hook_node_view().
+*
+* Adds an audio player at the top of the content if an audio file exists for the node.
+*/
+function tts_elevenlabs_node_view(array &$build, NodeInterface $node, $display, $view_mode) {
+  $config = \Drupal::config('tts_elevenlabs.settings');
+  $enabled = $config->get('enabled_bundles') ?: [];
+  if (!in_array($node->bundle(), $enabled, true)) {
+    return;
+  }
+
+  $dir = $config->get('directory') ?: 'public://tts_elevenlabs';
+  $uri = rtrim($dir, '/') . '/' . $node->id() . '.mp3';
+  $fs  = \Drupal::service('file_system');
+  $real = $fs->realpath($uri);
+
+  if ($real && file_exists($real)) {
+    $url = \Drupal::service('file_url_generator')->generateString($uri);
+    $src = $url . '?t=' . filemtime($real); // cache-buster
+    $build['tts_elevenlabs_player'] = [
+      '#type' => 'inline_template',
+      '#template' => '<div class="tts-elevenlabs-player"><audio controls preload="none" src="{{ src }}"></audio></div>',
+      '#context' => ['src' => $src],
+      '#weight' => -100,
+      '#cache' => ['max-age' => 0],
+    ];
+  }
+}

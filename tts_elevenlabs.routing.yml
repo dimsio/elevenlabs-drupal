@@ -1,0 +1,21 @@
+tts_elevenlabs.settings:
+  path: '/admin/config/media/tts-elevenlabs'
+  defaults:
+    _form: '\Drupal\tts_elevenlabs\Form\SettingsForm'
+    _title: 'ElevenLabs TTS settings'
+  requirements:
+    _permission: 'administer site configuration'
+
+tts_elevenlabs.generate:
+  path: '/node/{node}/tts/generate'
+  defaults:
+    _controller: '\Drupal\tts_elevenlabs\Controller\GenerateController::generate'
+    _title: 'Generate TTS audio'
+  requirements:
+    _entity_access: 'node.update'
+    _permission: 'generate tts audio'
+    _csrf_token: 'TRUE'
+  options:
+    parameters:
+      node:
+        type: entity:node

@@ -1,0 +1,6 @@
+# Adds a local action on the node canonical page to generate audio.
+tts_elevenlabs.generate_action:
+  route_name: tts_elevenlabs.generate
+  title: 'Generate audio (TTS)'
+  base_route: entity.node.canonical
+  weight: 50

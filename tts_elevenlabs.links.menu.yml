@@ -1,0 +1,6 @@
+tts_elevenlabs.settings:
+  title: 'ElevenLabs TTS'
+  description: 'Configure API key, default voice, and storage options.'
+  route_name: tts_elevenlabs.settings
+  parent: system.admin_config_media
+  weight: 100

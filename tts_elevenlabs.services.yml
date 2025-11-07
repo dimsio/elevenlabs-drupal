@@ -1,0 +1,8 @@
+services:
+  tts_elevenlabs.client:
+    class: 'Drupal\tts_elevenlabs\Service\ElevenLabsTTS'
+    arguments: ['@http_client', '@config.factory', '@file_system', '@logger.channel.tts_elevenlabs']
+
+  logger.channel.tts_elevenlabs:
+    parent: 'logger.channel_base'
+    arguments: ['tts_elevenlabs']

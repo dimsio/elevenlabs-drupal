@@ -1,0 +1,4 @@
+generate tts audio:
+  title: 'Generate TTS audio for nodes'
+  description: 'Allows users to call ElevenLabs to generate audio for node content.'
+  restrict access: false
